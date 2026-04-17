@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>RIZAL MUSEUM | The Life & Legacy of José Rizal | Interactive Digital Exhibition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ===== DARK DOMINANT COLOR SCHEME ===== */
+        :root {
+            --bg-page: #1F2A2E;
+            --bg-surface: #2A373C;
+            --color-dark: #1F2A2E;
+            --color-forest: #3C5A4D;
+            --color-sage: #7B8F7A;
+            --color-sand: #D2C6A3;
+            --color-gold: #C4A56E;
+            --text-primary: #D2C6A3;
+            --text-secondary: #C4B896;
+            --text-muted: #A89878;
+            --border: #3C5A4D;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.2);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.25);
+            --shadow-lg: 0 16px 40px rgba(0,0,0,0.3);
+        }
+
+        body {
+            background: var(--bg-page);
+            font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 18px;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+        h1, h2, h3, h4, .serif, .room-title {
+            font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+        }
+
+        /* ===== MUSEUM HEADER ===== */
+        .museum-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px double var(--color-gold);
+        }
+        .header-left {
+            flex: 1;
+            display: flex;
+            justify-content: flex-start;
+        }
+        .header-center {
+            flex: 2;
+            text-align: center;
+        }
+        .header-right {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .header-title h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--color-sand);
+            letter-spacing: 2px;
+        }
+        .header-title h1 span {
+            color: var(--color-gold);
+        }
+        .header-title .tagline {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+            letter-spacing: 1px;
+        }
+        .header-btn {
+            background: var(--color-forest);
+            color: var(--color-sand);
+            border: 1px solid var(--color-sage);
+            padding: 0.6rem 1.3rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .header-btn:hover {
+            background: var(--color-gold);
+            color: var(--color-dark);
+            border-color: var(--color-gold);
+            transform: translateY(-2px);
+        }
+
+        /* ===== HOME PAGE STYLES ===== */
+        .home-page {
+            animation: fadeIn 0.6s ease;
+        }
+        .hero-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 3rem;
+            background: var(--bg-surface);
+            border-radius: 32px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+        }
+        .hero-image {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+        }
+        .portrait-frame {
+            background: linear-gradient(135deg, var(--color-forest), var(--color-dark));
+            border-radius: 30px;
+            padding: 1rem;
+            box-shadow: var(--shadow-lg);
+        }
+        .portrait-frame img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 20px;
+            object-fit: contain;
+            border: 3px solid var(--color-gold);
+            background: var(--color-dark);
+        }
+        .hero-text {
+            flex: 1.5;
+            min-width: 280px;
+        }
+        .hero-text h2 {
+            font-size: 2.5rem;
+            color: var(--color-sand);
+            margin-bottom: 0.5rem;
+        }
+        .hero-text .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        .hero-text p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        .info-grid-home {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .info-card-home {
+            background: var(--bg-surface);
+            border-radius: 20px;
+            padding: 1.2rem;
+            border-left: 4px solid var(--color-gold);
+            border: 1px solid var(--border);
+        }
+        .info-card-home h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-sand);
+        }
+        .info-card-home p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        .enter-museum-btn {
+            background: var(--color-gold);
+            color: var(--color-dark);
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .enter-museum-btn:hover {
+            background: var(--color-sand);
+            color: var(--color-dark);
+            transform: translateY(-3px);
+        }
+        .featured-quote {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            color: var(--color-sand);
+            padding: 2rem;
+            border-radius: 28px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .featured-quote p {
+            font-size: 1.3rem;
+            font-style: italic;
+        }
+
+        /* ===== MUSEUM LAYOUT WITH SIDE NAVIGATION ===== */
+        .museum-layout {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* SIDE NAVIGATION BUTTONS */
+        .side-nav-left, .side-nav-right {
+            flex: 0 0 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .side-nav-btn {
+            background: var(--color-forest);
+            color: var(--color-sand);
+            border: 1px solid var(--color-sage);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            font-size: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+        }
+        .side-nav-btn:hover {
+            background: var(--color-gold);
+            color: var(--color-dark);
+            border-color: var(--color-gold);
+            transform: scale(1.05);
+        }
+
+        /* Main Museum Content */
+        .museum-main {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        /* Exhibit Hall */
+        .exhibit-hall {
+            background: var(--bg-surface);
+            border-radius: 32px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+        .exhibit-content {
+            padding: 2rem 2.2rem;
+        }
+
+        /* Room Header */
+        .room-header {
+            margin-bottom: 1.8rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+        }
+        .room-number {
+            font-size: 0.85rem;
+            color: var(--color-gold);
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+        .room-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--color-sand);
+            margin-top: 0.25rem;
+        }
+        .room-subtitle {
+            color: var(--text-muted);
+            font-style: italic;
+            margin-top: 0.25rem;
+            font-size: 1rem;
+        }
+
+        /* Image Carousel / Slider - FIXED SCALING */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            margin-bottom: 1.5rem;
+        }
+        .carousel-slides {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 20px;
+            background: var(--color-dark);
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.4s ease-in-out;
+        }
+        .carousel-slide {
+            flex: 0 0 100%;
+            background: var(--color-dark);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .carousel-image {
+            width: 100%;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #2A373C;
+            overflow: hidden;
+        }
+        .carousel-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #1F2A2E;
+        }
+        .carousel-caption {
+            padding: 0.8rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(31, 42, 46, 0.8);
+            color: var(--color-sand);
+            border: 1px solid var(--color-gold);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            z-index: 10;
+        }
+        .carousel-btn:hover {
+            background: var(--color-gold);
+            color: var(--color-dark);
+        }
+        .carousel-prev {
+            left: 10px;
+        }
+        .carousel-next {
+            right: 10px;
+        }
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+        }
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-sage);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .carousel-dot.active {
+            background: var(--color-gold);
+            width: 20px;
+            border-radius: 10px;
+        }
+
+        /* Artifact Cards */
+        .artifact-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        .artifact-card {
+            background: var(--color-dark);
+            border-radius: 24px;
+            padding: 1rem;
+            flex: 1;
+            min-width: 200px;
+            border: 1px solid var(--border);
+        }
+        .artifact-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-gold);
+            font-weight: 600;
+        }
+        .artifact-image {
+            background: #2A373C;
+            border-radius: 16px;
+            aspect-ratio: 4/3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0.8rem 0;
+            color: var(--color-sage);
+            font-size: 0.75rem;
+            border: 1px dashed var(--border);
+        }
+
+        /* Wall Text */
+        .wall-text {
+            background: var(--color-dark);
+            border-radius: 24px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+        .wall-text p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+        .key-date-badge {
+            display: inline-block;
+            background: var(--color-forest);
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0.8rem 0;
+            border: 1px solid var(--color-sage);
+        }
+        .info-highlight {
+            background: var(--color-forest);
+            padding: 1rem;
+            border-radius: 20px;
+            margin: 1rem 0;
+            border-left: 4px solid var(--color-gold);
+            font-size: 0.95rem;
+        }
+
+        /* Quote Box */
+        .quote-box {
+            background: var(--color-dark);
+            color: var(--color-sand);
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin: 1.5rem 0 0;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        .quote-box p {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Highlights List */
+        .highlights-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .highlight-item {
+            background: var(--color-dark);
+            border-radius: 20px;
+            padding: 1.2rem 1.5rem;
+            border-left: 5px solid var(--color-gold);
+            border: 1px solid var(--border);
+        }
+        .highlight-item strong {
+            font-size: 1.1rem;
+            color: var(--color-sand);
+        }
+
+        /* Floor Plan */
+        .floor-plan-bottom {
+            background: var(--bg-surface);
+            border-radius: 28px;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+        }
+        .floor-plan-bottom h3 {
+            font-size: 0.9rem;
+            color: var(--color-sand);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .exhibit-map {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .map-room {
+            background: var(--color-dark);
+            border: 1px solid var(--border);
+            border-radius: 60px;
+            padding: 0.4rem 1rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .map-room:hover {
+            background: var(--color-sage);
+            color: var(--color-dark);
+            transform: translateY(-2px);
+        }
+        .map-room.active {
+            background: var(--color-gold);
+            color: var(--color-dark);
+            border-color: var(--color-gold);
+        }
+
+        /* Quiz Styles */
+        .quiz-room {
+            background: var(--color-dark);
+            border-radius: 24px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+        .quiz-question {
+            background: var(--bg-surface);
+            border-radius: 20px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+        }
+        .quiz-question h4 {
+            margin-bottom: 0.8rem;
+            color: var(--color-sand);
+            font-size: 1rem;
+        }
+        .quiz-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        .quiz-opt {
+            background: var(--color-dark);
+            border: 1px solid var(--border);
+            padding: 0.6rem 1.3rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-secondary);
+        }
+        .quiz-opt:hover:not(.disabled) {
+            background: var(--color-sage);
+            color: var(--color-dark);
+        }
+        .quiz-opt.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        .quiz-opt.correct-selected {
+            background: #2d6a4f;
+            color: white;
+            border-color: #2d6a4f;
+        }
+        .quiz-opt.wrong-selected {
+            background: #8B5A4B;
+            color: white;
+            border-color: #8B5A4B;
+        }
+        .quiz-feedback {
+            font-size: 0.85rem;
+            margin-top: 0.6rem;
+            color: var(--text-muted);
+        }
+        .quiz-submit {
+            background: var(--color-gold);
+            color: var(--color-dark);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+        .quiz-submit:hover {
+            background: var(--color-sand);
+        }
+        .quiz-score {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--color-gold);
+            color: var(--color-dark);
+            border-radius: 20px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .reset-quiz-btn {
+            background: var(--color-forest);
+            margin-left: 1rem;
+        }
+        .reset-quiz-btn:hover {
+            background: var(--color-sand);
+        }
+
+        .room-indicator-bottom {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        footer {
+            margin-top: 1rem;
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            border-top: 1px solid var(--border);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 900px) {
+            .container { padding: 1rem; }
+            .museum-layout { flex-direction: column; }
+            .side-nav-left, .side-nav-right { 
+                flex-direction: row; 
+                justify-content: center; 
+                flex: auto; 
+                margin: 0.5rem 0;
+            }
+            .side-nav-btn { width: 55px; height: 55px; font-size: 1.5rem; }
+            .exhibit-content { padding: 1.2rem; }
+            .room-title { font-size: 1.6rem; }
+            .hero-text h2 { font-size: 1.8rem; }
+            .museum-header { flex-direction: column; }
+            .header-left, .header-center, .header-right { flex: auto; justify-content: center; }
+            .artifact-stack { flex-direction: column; }
+            .carousel-btn { width: 30px; height: 30px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="museum-header">
+        <div class="header-left">
+            <button class="header-btn" id="headerHomeBtn">🏠 HOME</button>
+        </div>
+        <div class="header-center">
+            <div class="header-title">
+                <h1>RIZAL <span>✦</span> MUSEUM</h1>
+                <div class="tagline">A Storytelling Experience | The Life & Legacy of José Rizal</div>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="header-btn" id="headerExportBtn">📄 EXPORT NOTES</button>
+        </div>
+    </div>
+
+    <div id="mainContent"></div>
+
+    <footer>
+        <span>🏛️ RIZAL MUSEUM | Sources: National Historical Commission | Rizal's Original Works</span>
+    </footer>
+</div>
+
+<script>
+    // ============================================================
+    // MUSEUM ROOMS DATA WITH PROPER IMAGE PATHS
+    // All images go in: assets/img/[filename]
+    // ============================================================
+    
+    const museumRooms = {
+        birth: {
+            number: 1, title: "The Birth Chamber", subtitle: "A nation's hero takes his first breath", icon: "🌾",
+            images: [
+                { src: "assets/img/rizalhouse.jpg", label: "Rizal's Ancestral House", caption: "The Rizal family home in Calamba where José was born" },
+                { src: "assets/img/parents.jpg", label: "Rizal's Parents", caption: "Francisco Mercado Rizal and Teodora Alonso Realonda" },
+                { src: "assets/img/CalambaChurch.jpg", label: "Calamba Church", caption: "Calamba Church where Rizal was baptized on June 22, 1861" }
+            ],
+            story: "On a humid June evening in 1861, in the town of Calamba, Laguna, a child was born who would change the destiny of a nation. José Protacio Rizal Mercado y Alonso Realonda was the seventh of eleven children born to Francisco Mercado Rizal, a prosperous farmer, and Teodora Alonso Realonda, an educated woman of refined character. His mother, Teodora, would become his first teacher — she taught him the alphabet at age three and instilled in him a love for literature and justice.",
+            keyDates: "June 19, 1861 — Birth in Calamba • June 22, 1861 — Baptism",
+            extra: "His godfather was Fr. Pedro Casanas. The family's later eviction from their land by Dominican friars became a central theme in Noli Me Tangere.",
+            quote: "Ang hindi marunong magmahal sa sariling wika, daig pa ang hayop at malansang isda.",
+            quoteAuthor: "— José Rizal"
+        },
+        education: {
+            number: 2, title: "The Hall of Learning", subtitle: "From Biñan to Europe — a quest for knowledge", icon: "📖",
+            images: [
+                { src: "assets/img/ateneo.jpg", label: "Ateneo Municipal", caption: "Where Rizal graduated as 'Emperor' (top of his class)" },
+                { src: "assets/img/madrid.jpg", label: "Universidad Central de Madrid", caption: "Earned his Licentiate in Medicine here in 1885" },
+                { src: "assets/img/heidelberg.jpg", label: "Rizal in Heidelberg", caption: "Studied ophthalmology under Dr. Otto Becker" }
+            ],
+            story: "Rizal's first formal teacher was Maestro Justiniano Aquino Cruz in Biñan, Laguna. At age nine, he left home to study, showing early brilliance. He later enrolled at the Jesuit-run Ateneo Municipal de Manila (1872–1877), entering as a 'follower' — the lowest rank — but within weeks became the 'Emperor,' top of his class. He graduated with the highest honors, Sobresaliente.",
+            keyDates: "First teacher: Teodora Alonso • Ateneo: 1872–1877 • Medicine: 1885, Madrid",
+            extra: "At Ateneo, he was called 'the Emperor' — consistently top of his class. He mastered 22 languages.",
+            quote: "The youth is the hope of our future.",
+            quoteAuthor: "— José Rizal"
+        },
+        travels: {
+            number: 3, title: "The Gallery of Journeys", subtitle: "Wandering the world, finding his purpose", icon: "✈️",
+            images: [
+                { src: "assets/img/map.png", label: "Map of Rizal's Travels", caption: "Visited Spain, France, Germany, England, USA, Japan" },
+                { src: "assets/img/berlin.png", label: "Rizal in Berlin", caption: "Published Noli Me Tangere here in 1887" },
+                { src: "assets/img/blumentritt.png", label: "Rizal with Blumentritt", caption: "His closest European friend, over 200 letters exchanged" }
+            ],
+            story: "Rizal secretly left the Philippines on May 3, 1882, bound for Spain. He traveled extensively across Europe: France, Germany, England, Italy, Austria, Switzerland, and later the United States and Japan. In Berlin, he published Noli Me Tangere (1887) with financial help from Dr. Maximo Viola. In London, he annotated Antonio de Morga's 'Sucesos de las Islas Filipinas.'",
+            keyDates: "1882 Spain • 1886 Germany • 1888 Japan & USA • 1889 London • 1891 Ghent",
+            extra: "He studied ophthalmology under European masters to cure his mother's failing eyesight.",
+            quote: "To travel is to discover oneself and one's nation.",
+            quoteAuthor: "— José Rizal"
+        },
+        influences: {
+            number: 4, title: "The Influence Corridor", subtitle: "The people who shaped a hero", icon: "👥",
+            images: [
+                { src: "assets/img/teodora.jpg", label: "Teodora Alonso", caption: "Mother and first teacher of José Rizal" },
+                { src: "assets/img/paciano.jpg", label: "Paciano Rizal", caption: "Brother and revolutionary mentor" },
+                { src: "assets/img/rivera.jpg", label: "Leonor Rivera", caption: "The real-life inspiration for Maria Clara" },
+                { src: "assets/img/bracken.jpg", label: "Josephine Bracken", caption: "Rizal's common-law wife in Dapitan" }
+            ],
+            story: "Rizal was shaped by key figures throughout his life. His brother Paciano, a nationalist and revolutionary mentor, funded his studies and introduced him to liberal ideas. His mother Teodora was his first teacher and moral compass. The women in his life left deep marks: Segunda Katigbak (first love), Leonor Rivera (the eternal 'Maria Clara' inspiration), and Josephine Bracken.",
+            keyDates: "Paciano Rizal — revolutionary guide • Leonor Rivera — Maria Clara",
+            extra: "Blumentritt exchanged over 200 letters with Rizal, becoming his most trusted European friend.",
+            quote: "I owe everything to my mother.",
+            quoteAuthor: "— José Rizal"
+        },
+        novels: {
+            number: 5, title: "The Literary Hall", subtitle: "The pen that woke a nation", icon: "📚",
+            images: [
+                { src: "assets/img/noli.jpg", label: "Noli Me Tangere", caption: "First Edition (1887, Berlin) — 'Touch Me Not'" },
+                { src: "assets/img/elfili.jpg", label: "El Filibusterismo", caption: "First Edition (1891, Ghent) — 'The Reign of Greed'" },
+                { src: "assets/img/ultimo.jpg", label: "Mi Último Adiós", caption: "Rizal's final poem, written hours before execution" }
+            ],
+            story: "In a small room in Berlin, a Filipino exile wrote words that would echo through history. Noli Me Tangere was published in 1887. It exposed the 'social cancer' of colonial society. The colonial government immediately banned the novel and burned copies. Four years later, in Ghent, Rizal published El Filibusterismo — darker, more desperate, and unapologetically revolutionary.",
+            keyDates: "Noli Me Tangere — 1887 • El Filibusterismo — 1891 • 'Mi último adiós' — 1896",
+            extra: "Andrés Bonifacio personally translated El Fili into Tagalog to inspire the Katipunan.",
+            quote: "I die without seeing the dawn brighten over my native land.",
+            quoteAuthor: "— José Rizal, Mi Último Adiós"
+        },
+        exile: {
+            number: 6, title: "The Dapitan Exhibit", subtitle: "Finding purpose in exile", icon: "🏝️",
+            images: [
+                { src: "assets/img/dapitan.jpg", label: "Rizal's School in Dapitan", caption: "Built a school for 32 local boys" },
+                { src: "assets/img/dapitan_water.jpg", label: "Dapitan Water System", caption: "Engineered a community water system" },
+                { src: "assets/img/rizal_doctor.jpg", label: "Rizal as a Doctor", caption: "Practiced medicine and treated patients for free" }
+            ],
+            story: "After founding La Liga Filipina in 1892, Rizal was arrested and exiled to Dapitan, a remote town in Mindanao. He spent four years there — not in despair, but in service. He built a school for 32 boys, teaching them mathematics, languages, and the sciences. He established a hospital and treated patients for free. He engineered a water system that brought clean water to the town.",
+            keyDates: "July 1892 — Arrested and exiled • Stayed until July 1896",
+            extra: "In Dapitan, he discovered three new species (Draco rizali, etc.)",
+            quote: "One can only serve the people, even in exile.",
+            quoteAuthor: "— José Rizal"
+        },
+        trial: {
+            number: 7, title: "The Trial Chamber", subtitle: "The final days of a hero", icon: "⚖️",
+            images: [
+                { src: "assets/img/fort_santiago.jpg", label: "Fort Santiago", caption: "Where Rizal was imprisoned before his trial" },
+                { src: "assets/img/trial.jpg", label: "Military Trial Records", caption: "The sham trial that convicted him of rebellion" },
+                { src: "assets/img/rizal_exe.jpg", label: "Rizal's Execution", caption: "December 30, 1896 at Bagumbayan (now Rizal Park)" }
+            ],
+            story: "In August 1896, Rizal returned to Manila. He was arrested and imprisoned in Fort Santiago. A sham military trial lasted only three days. He was accused of rebellion, sedition, and illegal association — charges fabricated by the Spanish authorities. Despite lack of evidence, he was found guilty. At 7:03 AM on December 30, 1896, he was shot by a firing squad.",
+            keyDates: "Arrested October 1896 • Trial Nov–Dec 1896 • Execution: December 30, 1896",
+            extra: "December 30 is now Rizal Day, a national holiday.",
+            quote: "Consummatum est! (It is finished.)",
+            quoteAuthor: "— José Rizal, last words"
+        },
+        highlights: {
+            number: 8, title: "The Legacy Hall", subtitle: "5 moments that changed Philippine history", icon: "⭐",
+            images: [
+                { src: "assets/img/noli.jpg", label: "Noli Me Tangere", caption: "1887 — First spark of revolution" },
+                { src: "assets/img/elfili.jpg", label: "El Filibusterismo", caption: "1891 — Call to action" },
+                { src: "assets/img/la_liga.jpg", label: "La Liga Filipina", caption: "1892 — United reformists and radicals" }
+            ],
+            highlightsList: [
+                { event: "📖 Publication of Noli Me Tangere (1887)", reason: "Exposed colonial corruption and awakened Filipino nationalism." },
+                { event: "✍️ Writing El Filibusterismo (1891)", reason: "Pushed Filipinos from reform to revolution." },
+                { event: "🏛️ Founding La Liga Filipina (1892)", reason: "United reformists and radicals." },
+                { event: "🌿 Exile in Dapitan (1892–1896)", reason: "Proved a hero builds even under oppression." },
+                { event: "⚡ Execution at Bagumbayan (1896)", reason: "Martyrdom transformed him into a revolutionary symbol." }
+            ],
+            quote: "How beautiful to fall that the country may live!",
+            quoteAuthor: "— José Rizal"
+        }
+    };
+
+    const quizQuestions = [
+        { q: "When was José Rizal born?", options: ["June 12, 1861", "June 19, 1861", "December 30, 1861", "July 4, 1861"], correct: 1, explanation: "June 19, 1861 in Calamba, Laguna." },
+        { q: "Who was Rizal's first teacher?", options: ["Paciano Rizal", "Maestro Justiniano", "Teodora Alonso", "Father Sanchez"], correct: 2, explanation: "His mother Teodora Alonso taught him the alphabet at age three." },
+        { q: "Where did Rizal finish his Medical degree?", options: ["UST", "Ateneo", "Universidad Central de Madrid", "Heidelberg"], correct: 2, explanation: "Licentiate in Medicine from Universidad Central de Madrid (1885)." },
+        { q: "Which novel was published in 1887 in Berlin?", options: ["El Filibusterismo", "Noli Me Tangere", "Mi Ultimo Adios", "Sucesos"], correct: 1, explanation: "Noli Me Tangere was printed in Berlin in 1887." },
+        { q: "What is Rizal's final poem?", options: ["A La Juventud Filipina", "Mi Retiro", "Mi Último Adiós", "Himno al Trabajo"], correct: 2, explanation: "Mi Último Adiós written hours before execution." },
+        { q: "Where was Rizal exiled for 4 years?", options: ["Manila", "Calamba", "Dapitan", "Hong Kong"], correct: 2, explanation: "Exiled to Dapitan, Mindanao (1892–1896)." },
+        { q: "Who inspired Maria Clara?", options: ["Segunda Katigbak", "Leonor Rivera", "Josephine Bracken", "O Sei San"], correct: 1, explanation: "Leonor Rivera was the real-life inspiration." },
+        { q: "What year was Rizal executed?", options: ["1892", "1896", "1898", "1901"], correct: 1, explanation: "December 30, 1896 at Bagumbayan." },
+        { q: "Which brother supported Rizal's education?", options: ["Francisco", "Paciano", "Narcisa", "Jose"], correct: 1, explanation: "Paciano Rizal funded his studies." },
+        { q: "Rizal's second darker novel?", options: ["Noli", "Makamisa", "El Filibusterismo", "El Consejo"], correct: 2, explanation: "El Filibusterismo (1891)." },
+        { q: "Closest European friend?", options: ["Maximo Viola", "Valentin Ventura", "Ferdinand Blumentritt", "Josef Jagor"], correct: 2, explanation: "Ferdinand Blumentritt." },
+        { q: "Profession in Dapitan?", options: ["Lawyer", "Teacher & Doctor", "Engineer", "Farmer"], correct: 1, explanation: "Taught boys and practiced medicine." },
+        { q: "Last words?", options: ["Viva Independencia", "Consummatum Est", "Forgive them", "Philippines Forever"], correct: 1, explanation: "Consummatum Est — It is finished." },
+        { q: "Organization founded in 1892?", options: ["Katipunan", "La Liga Filipina", "Circulo Hispano", "La Solidaridad"], correct: 1, explanation: "La Liga Filipina founded July 3, 1892." },
+        { q: "Winning poem at Ateneo?", options: ["Mi Ultimo Adios", "A La Juventud Filipina", "El Canto", "Por la Educacion"], correct: 1, explanation: "'A La Juventud Filipina' won first prize." }
+    ];
+
+    let quizAnswers = new Array(15).fill(null);
+    let quizLocked = new Array(15).fill(false);
+    let quizSubmitted = false;
+    let currentRoom = "birth";
+    let isInMuseum = false;
+    const roomOrder = ["birth", "education", "travels", "influences", "novels", "exile", "trial", "highlights", "quiz"];
+
+    function createCarousel(images, roomId) {
+        if (!images || images.length === 0) return '<div class="artifact-image"><span>🖼️ No images available</span></div>';
+        
+        const slidesHtml = images.map((img, idx) => `
+            <div class="carousel-slide">
+                <div class="carousel-image">
+                    <img src="${img.src}" alt="${img.label}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%25\' height=\'100%25\'%3E%3Crect width=\'100%25\' height=\'100%25\' fill=\'%232A373C\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%237B8F7A\' font-size=\'14\' dy=\'.3em\'%3E🖼️ ${img.label}%3C/text%3E%3C/svg%3E'">
+                </div>
+                <div class="carousel-caption">${img.caption}</div>
+            </div>
+        `).join('');
+        
+        const dotsHtml = images.map((_, idx) => `<span class="carousel-dot" data-slide="${idx}"></span>`).join('');
+        
+        return `
+            <div class="carousel-container" data-carousel="${roomId}">
+                <div class="carousel-slides">
+                    <div class="carousel-track">
+                        ${slidesHtml}
+                    </div>
+                </div>
+                ${images.length > 1 ? `<button class="carousel-btn carousel-prev">◀</button>
+                <button class="carousel-btn carousel-next">▶</button>
+                <div class="carousel-dots">${dotsHtml}</div>` : ''}
+            </div>
+        `;
+    }
+
+    function initCarousel(roomId, imagesLength) {
+        if (imagesLength <= 1) return;
+        const container = document.querySelector(`.carousel-container[data-carousel="${roomId}"]`);
+        if (!container) return;
+        const track = container.querySelector('.carousel-track');
+        const slides = container.querySelectorAll('.carousel-slide');
+        const prevBtn = container.querySelector('.carousel-prev');
+        const nextBtn = container.querySelector('.carousel-next');
+        const dots = container.querySelectorAll('.carousel-dot');
+        let currentIndex = 0;
+        
+        function updateCarousel() {
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentIndex);
+            });
+        }
+        
+        if (prevBtn) prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            updateCarousel();
+        });
+        if (nextBtn) nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateCarousel();
+        });
+        dots.forEach((dot, i) => {
+            dot.addEventListener('click', () => {
+                currentIndex = i;
+                updateCarousel();
+            });
+        });
+        updateCarousel();
+    }
+
+    function renderRoom(roomId) {
+        if (roomId === "quiz") {
+            renderQuiz();
+            return;
+        }
+        const room = museumRooms[roomId];
+        if (!room) return;
+        
+        const carouselHtml = createCarousel(room.images, roomId);
+        
+        let contentHtml = "";
+        if (roomId === "highlights" && room.highlightsList) {
+            contentHtml = `<div class="highlights-list">${room.highlightsList.map(h => `<div class="highlight-item"><strong>${h.event}</strong><p>📌 ${h.reason}</p></div>`).join("")}</div>`;
+        } else {
+            contentHtml = `<div class="wall-text">
+                               <p>${room.story}</p>
+                               <div class="key-date-badge">📅 ${room.keyDates}</div>
+                               ${room.extra ? `<div class="info-highlight"><strong>💡 DID YOU KNOW?</strong> ${room.extra}</div>` : ""}
+                           </div>`;
+        }
+
+        const html = `
+            <div class="room-header">
+                <div class="room-number">ROOM ${room.number} OF 9 • ${room.icon}</div>
+                <div class="room-title">${room.title}</div>
+                <div class="room-subtitle">${room.subtitle}</div>
+            </div>
+            ${carouselHtml}
+            ${contentHtml}
+            <div class="quote-box">
+                <p>“${room.quote}”</p>
+                <div class="quote-author">${room.quoteAuthor}</div>
+            </div>
+        `;
+        const exhibitContent = document.getElementById("exhibitContent");
+        if (exhibitContent) {
+            exhibitContent.innerHTML = html;
+            setTimeout(() => initCarousel(roomId, room.images?.length || 0), 50);
+        }
+    }
+
+    function renderQuiz() {
+        let html = `<div class="room-header"><div class="room-number">ROOM 9 OF 9 • 📋</div><div class="room-title">The Quiz Atrium</div><div class="room-subtitle">Test your knowledge before you leave</div></div>
+        <div class="quiz-room"><p style="margin-bottom:1rem; font-size:1rem;">15 questions based on the museum exhibits. Each answer is found in the previous rooms.</p>`;
+        
+        quizQuestions.forEach((q, idx) => {
+            const selectedClass = quizAnswers[idx] !== null ? (quizAnswers[idx] === q.correct ? 'correct-selected' : 'wrong-selected') : '';
+            html += `<div class="quiz-question" data-qidx="${idx}">
+                        <h4>${idx+1}. ${q.q}</h4>
+                        <div class="quiz-options" id="quizOpts${idx}">
+                            ${q.options.map((opt, optIdx) => `<span class="quiz-opt ${selectedClass && quizAnswers[idx] === optIdx ? selectedClass : ''} ${quizLocked[idx] ? 'disabled' : ''}" data-val="${optIdx}">${opt}</span>`).join('')}
+                        </div>
+                        <div class="quiz-feedback" id="fb${idx}">${quizAnswers[idx] !== null ? (quizAnswers[idx] === q.correct ? `✓ Correct. ${q.explanation}` : `✗ Incorrect. ${q.explanation}`) : ''}</div>
+                    </div>`;
+        });
+        
+        html += `<button class="quiz-submit" id="submitQuizBtn">✔️ SUBMIT & SEE SCORE</button>
+                ${quizSubmitted ? `<button class="quiz-submit reset-quiz-btn" id="resetQuizBtn">🔄 RESET QUIZ</button>` : ''}
+                <div id="quizScoreDisplay" class="quiz-score" style="display:${quizSubmitted ? 'block' : 'none'};">${quizSubmitted ? `📊 Your Score: ${quizAnswers.filter((a, i) => a === quizQuestions[i].correct).length} / 15 (${Math.round(quizAnswers.filter((a, i) => a === quizQuestions[i].correct).length/15*100)}%)` : ''}</div></div>`;
+        
+        const exhibitContent = document.getElementById("exhibitContent");
+        if (exhibitContent) exhibitContent.innerHTML = html;
+        attachQuizEvents();
+    }
+
+    function attachQuizEvents() {
+        for (let i = 0; i < quizQuestions.length; i++) {
+            const opts = document.querySelectorAll(`#quizOpts${i} .quiz-opt`);
+            opts.forEach(opt => {
+                opt.removeEventListener('click', () => {});
+                opt.addEventListener('click', () => {
+                    if (quizLocked[i] || quizSubmitted) return;
+                    const selected = parseInt(opt.dataset.val);
+                    const isCorrect = (selected === quizQuestions[i].correct);
+                    
+                    opts.forEach(o => o.classList.remove('correct-selected', 'wrong-selected'));
+                    opt.classList.add(isCorrect ? 'correct-selected' : 'wrong-selected');
+                    if (!isCorrect) {
+                        opts[quizQuestions[i].correct].classList.add('correct-selected');
+                    }
+                    
+                    quizAnswers[i] = selected;
+                    quizLocked[i] = true;
+                    opts.forEach(o => o.classList.add('disabled'));
+                    
+                    const fb = document.getElementById(`fb${i}`);
+                    fb.innerHTML = isCorrect ? `✓ Correct. ${quizQuestions[i].explanation}` : `✗ Incorrect. ${quizQuestions[i].explanation}`;
+                });
+            });
+        }
+        
+        const submitBtn = document.getElementById("submitQuizBtn");
+        if (submitBtn) {
+            submitBtn.onclick = () => {
+                if (quizSubmitted) return;
+                quizSubmitted = true;
+                const score = quizAnswers.filter((a, i) => a === quizQuestions[i].correct).length;
+                const scoreDiv = document.getElementById("quizScoreDisplay");
+                scoreDiv.style.display = "block";
+                scoreDiv.innerHTML = `📊 Your Score: ${score} / 15 (${Math.round(score/15*100)}%) — ${score >= 13 ? "Outstanding! You've mastered Rizal's legacy." : score >= 9 ? "Good! Review the exhibits for deeper insight." : "Walk through the museum again — each answer is in the exhibits."}`;
+                renderQuiz();
+            };
+        }
+        
+        const resetBtn = document.getElementById("resetQuizBtn");
+        if (resetBtn) {
+            resetBtn.onclick = () => {
+                quizAnswers = new Array(15).fill(null);
+                quizLocked = new Array(15).fill(false);
+                quizSubmitted = false;
+                renderQuiz();
+            };
+        }
+    }
+
+    function renderMuseumInterface() {
+        const museumHTML = `
+            <div class="museum-layout">
+                <div class="side-nav-left">
+                    <button class="side-nav-btn" id="sidePrevBtn" title="Previous Room">◀</button>
+                </div>
+                <div class="museum-main">
+                    <div class="exhibit-hall">
+                        <div class="exhibit-content" id="exhibitContent">
+                            <div style="text-align: center; padding: 3rem;">Loading Exhibition...</div>
+                        </div>
+                    </div>
+                    <div class="room-indicator-bottom" id="roomIndicator">Room 1 of 9</div>
+                    
+                    <div class="floor-plan-bottom">
+                        <h3>📍 FLOOR PLAN — CLICK ANY ROOM TO EXPLORE</h3>
+                        <div class="exhibit-map" id="exhibitMap">
+                            <div class="map-room" data-room="birth">🌾 Room 1: Birth Chamber</div>
+                            <div class="map-room" data-room="education">📖 Room 2: Hall of Learning</div>
+                            <div class="map-room" data-room="travels">✈️ Room 3: Gallery of Journeys</div>
+                            <div class="map-room" data-room="influences">👥 Room 4: Influence Corridor</div>
+                            <div class="map-room" data-room="novels">📚 Room 5: Literary Hall</div>
+                            <div class="map-room" data-room="exile">🏝️ Room 6: Dapitan Exhibit</div>
+                            <div class="map-room" data-room="trial">⚖️ Room 7: Trial Chamber</div>
+                            <div class="map-room" data-room="highlights">⭐ Room 8: Legacy Hall</div>
+                            <div class="map-room" data-room="quiz">📋 Room 9: Quiz Atrium</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="side-nav-right">
+                    <button class="side-nav-btn" id="sideNextBtn" title="Next Room">▶</button>
+                </div>
+            </div>
+        `;
+        document.getElementById("mainContent").innerHTML = museumHTML;
+        
+        document.querySelectorAll(".map-room").forEach(room => {
+            room.addEventListener("click", () => goToRoom(room.dataset.room));
+        });
+        document.getElementById("sidePrevBtn").addEventListener("click", prevRoom);
+        document.getElementById("sideNextBtn").addEventListener("click", nextRoom);
+        
+        currentRoom = "birth";
+        renderRoom(currentRoom);
+        updateActiveMap();
+    }
+
+    function updateActiveMap() {
+        document.querySelectorAll(".map-room").forEach(room => {
+            room.classList.remove("active");
+            if (room.dataset.room === currentRoom) room.classList.add("active");
+        });
+        const idx = roomOrder.indexOf(currentRoom);
+        const indicator = document.getElementById("roomIndicator");
+        if (indicator) indicator.innerText = `Room ${idx+1} of 9 — ${currentRoom === "quiz" ? "Quiz Atrium" : museumRooms[currentRoom]?.title || ""}`;
+    }
+
+    function goToRoom(roomId) {
+        if (roomId === "quiz" || museumRooms[roomId]) {
+            currentRoom = roomId;
+            renderRoom(currentRoom);
+            updateActiveMap();
+        }
+    }
+
+    function nextRoom() {
+        let idx = roomOrder.indexOf(currentRoom);
+        if (idx < roomOrder.length - 1) {
+            currentRoom = roomOrder[idx + 1];
+            renderRoom(currentRoom);
+            updateActiveMap();
+        }
+    }
+
+    function prevRoom() {
+        let idx = roomOrder.indexOf(currentRoom);
+        if (idx > 0) {
+            currentRoom = roomOrder[idx - 1];
+            renderRoom(currentRoom);
+            updateActiveMap();
+        }
+    }
+
+    function renderHomePage() {
+        isInMuseum = false;
+        const html = `
+            <div class="home-page">
+                <div class="hero-section">
+                    <div class="hero-image">
+                        <div class="portrait-frame">
+                            <img src="assets/img/jose.jpg" alt="Dr. José Rizal Portrait" 
+                                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%25\' height=\'100%25\'%3E%3Crect width=\'100%25\' height=\'100%25\' fill=\'%232A373C\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%237B8F7A\' font-size=\'14\' dy=\'.3em\'%3E🖼️ JOSÉ RIZAL PORTRAIT%3C/text%3E%3C/svg%3E'">
+                        </div>
+                    </div>
+                    <div class="hero-text">
+                        <h2>Dr. José Protasio Rizal</h2>
+                        <div class="hero-subtitle">1861–1896 | National Hero · Polymath · Novelist · Revolutionary</div>
+                        <p>José Rizal is the Philippines' greatest national hero. He wielded the pen as his weapon — writing two novels that exposed the brutality of Spanish colonial rule and awakened Filipino nationalism.</p>
+                        <p>His execution at age 35 transformed him into a martyr. Today, his image adorns Philippine currency, monuments stand worldwide, and his final poem is recited in schools daily.</p>
+                        <button class="enter-museum-btn" id="enterMuseumBtn">🏛️ ENTER THE MUSEUM →</button>
+                    </div>
+                </div>
+                <div class="info-grid-home">
+                    <div class="info-card-home"><h3>📜 Key Facts</h3><p><strong>Born:</strong> June 19, 1861 · Calamba<br><strong>Major Works:</strong> Noli Me Tangere · El Filibusterismo<br><strong>Execution:</strong> December 30, 1896</p></div>
+                    <div class="info-card-home"><h3>✍️ Literary Legacy</h3><p>His novels inspired the Philippine Revolution and are required reading in Philippine schools, translated into over 50 languages.</p></div>
+                    <div class="info-card-home"><h3>🌍 Global Recognition</h3><p>Monuments honor him in over 20 countries. He is regarded as one of Asia's first modern anti-colonial thinkers.</p></div>
+                </div>
+                <div class="featured-quote"><p>"I die without seeing the dawn brighten over my native land. You who see it, welcome it for me!"</p><div style="margin-top:0.8rem;">— José Rizal, Mi Último Adiós</div></div>
+            </div>
+        `;
+        document.getElementById("mainContent").innerHTML = html;
+        document.getElementById("enterMuseumBtn").addEventListener("click", () => {
+            isInMuseum = true;
+            quizAnswers = new Array(15).fill(null);
+            quizLocked = new Array(15).fill(false);
+            quizSubmitted = false;
+            renderMuseumInterface();
+        });
+    }
+
+    function exportNotes() {
+        let notes = "══════════════════ RIZAL MUSEUM — STUDY NOTES ══════════════════\n\n";
+        for (let i = 0; i < roomOrder.length - 1; i++) {
+            const room = museumRooms[roomOrder[i]];
+            if (room) {
+                notes += `📌 ROOM ${room.number}: ${room.title}\n   ${room.subtitle}\n   Key Dates: ${room.keyDates}\n   ${room.extra ? `   Did You Know: ${room.extra}\n` : ""}\n`;
+            }
+        }
+        notes += "\n══════════════════ QUIZ (15 Questions) ══════════════════\n\n";
+        quizQuestions.forEach((q, idx) => {
+            notes += `${idx+1}. ${q.q}\n   Answer: ${q.options[q.correct]}\n   Explanation: ${q.explanation}\n\n`;
+        });
+        const blob = new Blob([notes], {type: "text/plain"});
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "Rizal_Museum_Notes.txt";
+        a.click();
+    }
+
+    document.getElementById("headerHomeBtn").addEventListener("click", () => {
+        isInMuseum = false;
+        renderHomePage();
+    });
+    document.getElementById("headerExportBtn").addEventListener("click", exportNotes);
+
+    renderHomePage();
+</script>
+</body>
+</html>
